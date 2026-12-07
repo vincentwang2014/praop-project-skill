@@ -74,12 +74,14 @@ PRAOP knowledge base (see "Where this kernel ends" below).
      what the owner actually needs? This is a check, not a stop.
    - **At the 3rd: stop.** No fourth attempt of the same kind, and no
      bigger mechanism in the same frame.
-   - **The 4th move is a written reframe:** restate the goal in the
-     owner's words, name the premise and drop what the need doesn't
-     require, narrow or split the scope, and change the evidence
-     standard (measure the real system, or change the unit of work).
-     It may also conclude "stop the work". The owner re-approves it in
-     plain language; only then does the count reset.
+   - **The 4th move is a written reframe** that revisits all four
+     parts: revisit the goal (restate it in the owner's words), revisit
+     the premise (name it and drop what the need doesn't require),
+     revisit the scope (for example narrow or split it), and revisit
+     the evidence standard (for example measure the real system, or
+     change the unit of work). It may also conclude "stop the work".
+     The count resets only after a reframe that changed at least one
+     of the four and that the owner re-approved in plain language.
    - **Not a reframe:** handing the work to another agent or reviewer,
      writing a new document, or moving to a bigger design or a higher
      architecture level, while goal, premise, scope and evidence
