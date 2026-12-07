@@ -2,7 +2,7 @@
 name: praop
 description: PRAOP-aware project operating discipline for AI-assisted work — a short operating kernel (treat AI output as probabilistic, prefer artifact over memory, separate observation from interpretation, verify before declaring done, don't let controls compound unchecked) plus a four-file memory/handoff discipline across sessions, with every saved lesson passed through the EDTCU plain-language test. TRIGGER — invoke this explicitly at the START of every session in any project where it's installed (before reading project files or doing any work) and AGAIN when a session is ending (before declaring memory files up to date). Installing this skill does not make its rules active by itself — a skill's contents only take effect when actually invoked, so treat "this project has praop installed" itself as the trigger condition, every session, not a one-time setup step.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # PRAOP Project Skill
@@ -62,13 +62,41 @@ PRAOP knowledge base (see "Where this kernel ends" below).
    visibly distinct in your own reasoning and in what you tell the user,
    not just in a lesson entry written after the fact.
 4. **Reopen an assumption when reality disagrees with it, instead of
-   patching around it.** If a fix fails, and the next fix — built on the
-   same original theory — also fails, don't reach by default for a
-   third, more elaborate patch on the same theory. Ask explicitly: *is
-   the original assumption still justified?* This is the same failure
-   shape as Open PRAOP's Locked Inference Trajectory pattern candidate —
-   a wrong premise pursued through increasingly elaborate patches
-   instead of being re-examined.
+   patching around it — Rule of Three.** Count *related material
+   failures*: a blocking review finding, or a claimed fix that fails
+   verification or recurs, that traces to the same unrevised premise.
+   Count them per *working frame* (goal, premise, scope, evidence
+   standard), and keep the count in the working record — the review
+   request, the revision log, `TOMORROW.md` — not in anyone's memory.
+   Cosmetic findings don't count, and a shared label ("both are
+   security issues") does not make two failures related.
+   - **At the 2nd:** check the premise — is the latest finding inside
+     what the owner actually needs? This is a check, not a stop.
+   - **At the 3rd: stop.** No fourth attempt of the same kind, and no
+     bigger mechanism in the same frame.
+   - **The 4th move is a written reframe** that revisits all four
+     parts: revisit the goal (restate it in the owner's words), revisit
+     the premise (name it and drop what the need doesn't require),
+     revisit the scope (for example narrow or split it), and revisit
+     the evidence standard (for example measure the real system, or
+     change the unit of work). It may also conclude "stop the work".
+     The count resets only after a reframe that changed at least one
+     of the four and that the owner re-approved in plain language.
+   - **Not a reframe:** handing the work to another agent or reviewer,
+     writing a new document, or moving to a bigger design or a higher
+     architecture level, while goal, premise, scope and evidence
+     standard stay the same.
+
+   Three is the PRAOP default; a project may set its own threshold (for
+   example a rule of four) in its own `DEVELOPMENT_MEMORY.md`. After a
+   real reframe, many further rounds can be fine if their findings are
+   inside the new frame — the aim is not fewer rounds. This is the
+   stop-and-reframe trigger for Open PRAOP's Locked Inference
+   Trajectory pattern candidate (a wrong premise pursued through
+   increasingly elaborate patches). The authoritative text, with the
+   definitions and evidence, is Open PRAOP's
+   `practices/rule-of-three.md` — this rule points to it rather than
+   restate it in full; if they ever disagree, that file governs.
 5. **Verification is part of completion, not separate from it.** "Code
    is written" is not "done." "Tests pass" is not "the user sees the
    right result." Ask: *what real-world artifact actually proves this is
@@ -192,6 +220,8 @@ rule 9).
 Flag a possible incident only when one of these actually happens:
 
 - the same error recurs after it was supposedly fixed;
+- a Rule of Three count reaches 2 (check the premise) or the project's
+  threshold (stop and reframe) (Kernel rule 4);
 - an assumption recorded in `DEVELOPMENT_MEMORY.md` turns out to be
   wrong;
 - something was marked "done" without verification, and verification
